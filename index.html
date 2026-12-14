@@ -18,7 +18,8 @@
   --mute:rgba(242,240,234,.55); --line:rgba(242,240,234,.12);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--ink)}
+html{background:var(--ink);overflow-x:clip}
+section{overflow-x:clip}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 body{background:var(--ink);color:var(--paper);font-family:'Alexandria',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -122,12 +123,12 @@ nav .cta svg{width:18px;height:18px;fill:#25D366}
 .step{position:sticky;isolation:isolate;top:14vh;min-height:62vh;border-radius:34px;padding:clamp(28px,4vw,64px);margin-bottom:6vh;display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,70px);align-items:center;
   transform-origin:center top;box-shadow:0 -20px 60px rgba(0,0,0,.5);will-change:transform}
 .step .shade{position:absolute;inset:0;border-radius:inherit;background:#000;opacity:0;pointer-events:none}
-.step:nth-child(2){background:var(--paper);color:var(--ink)}
-.step:nth-child(3){background:#0E1420;border:1px solid var(--line);top:17vh}
-.step:nth-child(4){background:var(--blue);color:#fff;top:20vh}
+.step:nth-of-type(1){background:var(--paper);color:var(--ink)}
+.step:nth-of-type(2){background:#0E1420;border:1px solid var(--line);top:17vh}
+.step:nth-of-type(3){background:var(--blue);color:#fff;top:20vh}
 .step .n{font:800 clamp(120px,18vw,280px)/.8 'Manrope';direction:ltr}
-.step:nth-child(2) .n{color:var(--blue)}
-.step:nth-child(3) .n{color:transparent;-webkit-text-stroke:2px var(--blue2)}
+.step:nth-of-type(1) .n{color:var(--blue)}
+.step:nth-of-type(2) .n{color:transparent;-webkit-text-stroke:2px var(--blue2)}
 .step .t .en{font-size:12px;opacity:.7;margin-bottom:16px;display:block}
 .step h3{font-weight:900;font-size:clamp(34px,4.6vw,70px);line-height:1.15;margin-bottom:18px}
 .step p{font-weight:300;font-size:clamp(16px,1.5vw,22px);line-height:1.85;max-width:640px}
@@ -195,6 +196,32 @@ footer .r{font:700 28px 'Aref Ruqaa';color:var(--paper);opacity:.85}
   nav .cta{display:none}
   .socials{gap:9px}
   .soc{width:48px;border-radius:15px}
+  /* ---- mobile: free scroll, zigzag ---- */
+  #manifesto{min-height:auto;padding:16vh 22px}
+  #manifesto .kicker{position:static;margin-bottom:22px;display:block}
+  #manifesto{flex-direction:column;align-items:flex-start}
+  #gallery{height:auto;overflow:visible;padding:12vh 18px 20vh;display:grid;grid-template-columns:1fr 1fr;gap:18px 14px}
+  #gallery .ph{position:relative;left:auto;top:auto;margin:0;width:100%}
+  #gallery .ph:nth-child(even){top:72px}
+  #gdim{display:none}
+  #gtitle{position:static;grid-column:1/-1;order:-1;opacity:1;margin-bottom:4vh}
+  #gtitle h2{font-size:40px}
+  #skills{height:auto;overflow:visible;padding:12vh 0 8vh}
+  #skills .head{position:static;padding:0 20px;margin-bottom:7vh}
+  #track{position:relative;top:auto;translate:none;flex-direction:column;gap:34px;padding:0 16px}
+  .card{width:78%;height:auto;min-height:220px;gap:26px;background:#0E1420;z-index:1}
+  #track .card:nth-of-type(even){align-self:flex-end}
+  .card .num{font-size:60px}
+  #progress{display:none}
+  #process{padding:10vh 16px 6vh;position:relative}
+  #process h2{margin-bottom:6vh;font-size:44px}
+  .step,.step:nth-of-type(2),.step:nth-of-type(3){position:relative;top:auto;width:84%;min-height:auto;padding:26px;margin-bottom:34px;z-index:1}
+  .step:nth-of-type(2){margin-inline-start:auto}
+  .step .n{font-size:84px}
+  .step h3{font-size:34px}
+  .zz-line{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+  .zz-line path{fill:none;stroke:var(--blue2);stroke-width:2;stroke-linecap:round}
+  .zz-line path.g{stroke:var(--blue);stroke-width:9;opacity:.35}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important}
@@ -416,74 +443,96 @@ document.fonts.ready.then(() => {
 });
 
 function buildScroll() {
-  /* -------- INTRO: scroll scene, pinned like a video -------- */
-  const hero = gsap.timeline({
-    scrollTrigger: { trigger: '#intro', start: 'top top', end: '+=220%', scrub: true, pin: true, anticipatePin: 1 }
-  });
-  hero
-    .to('#scrollHint', { opacity: 0, duration: .1 }, 0)
-    .to('#tag', { opacity: 0, duration: .2 }, 0)
-    .to('#sigWrap', { scale: () => innerWidth > 700 ? .3 : .42, top: () => innerWidth > 700 ? '8%' : '11%', duration: 1, ease: 'power2.inOut' }, 0)
-    .to(fillT, { opacity: 1, duration: .6 }, .3)
-    .to('#heroGlow', { opacity: 1, duration: 1 }, .25)
-    .fromTo('#hero-photo', { opacity: 0, yPercent: 35, scale: 1.08 }, { opacity: 1, yPercent: 0, scale: 1, duration: 1.1, ease: 'power2.out' }, .25)
-    .fromTo('#bw1', { opacity: 0, xPercent: 20 }, { opacity: 1, xPercent: -25, duration: 2, ease: 'none' }, .2)
-    .fromTo('#bw2', { opacity: 0, xPercent: -20 }, { opacity: 1, xPercent: 25, duration: 2, ease: 'none' }, .2)
-    .fromTo('#heroLine', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .6 }, 1.1)
-    .to({}, { duration: .3 });
-
   /* nav + floating whatsapp after intro */
   ScrollTrigger.create({ trigger: '#manifesto', start: 'top 60%', end: 'max',
     onToggle: s => { nav.classList.toggle('on', s.isActive); fab.classList.toggle('on', s.isActive); } });
 
-  /* -------- MANIFESTO: words light up -------- */
-  gsap.to('#mtext .w', {
-    opacity: 1, stagger: .1, ease: 'none',
-    scrollTrigger: { trigger: '#manifesto', start: 'top top', end: '+=150%', scrub: true, pin: true }
+  const mm = gsap.matchMedia();
+
+  /* ================= DESKTOP: cinematic pinned scenes ================= */
+  mm.add('(min-width: 701px)', () => {
+    const hero = gsap.timeline({ scrollTrigger: { trigger: '#intro', start: 'top top', end: '+=220%', scrub: true, pin: true, anticipatePin: 1 } });
+    hero
+      .to('#scrollHint', { opacity: 0, duration: .1 }, 0)
+      .to('#tag', { opacity: 0, duration: .2 }, 0)
+      .to('#sigWrap', { scale: .3, top: '8%', duration: 1, ease: 'power2.inOut' }, 0)
+      .to(fillT, { opacity: 1, duration: .6 }, .3)
+      .to('#heroGlow', { opacity: 1, duration: 1 }, .25)
+      .fromTo('#hero-photo', { opacity: 0, yPercent: 35, scale: 1.08 }, { opacity: 1, yPercent: 0, scale: 1, duration: 1.1, ease: 'power2.out' }, .25)
+      .fromTo('#bw1', { opacity: 0, xPercent: 20 }, { opacity: 1, xPercent: -25, duration: 2, ease: 'none' }, .2)
+      .fromTo('#bw2', { opacity: 0, xPercent: -20 }, { opacity: 1, xPercent: 25, duration: 2, ease: 'none' }, .2)
+      .fromTo('#heroLine', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .6 }, 1.1)
+      .to({}, { duration: .3 });
+
+    gsap.to('#mtext .w', { opacity: 1, stagger: .1, ease: 'none',
+      scrollTrigger: { trigger: '#manifesto', start: 'top top', end: '+=150%', scrub: true, pin: true } });
+
+    const phs = gsap.utils.toArray('#gallery .ph');
+    const pos = [[-38,-27,-8],[-19,-31,5],[19,-30,-4],[38,-26,7],[-42,6,6],[42,5,-6],[-30,30,-5],[-9,33,4],[11,32,-3],[31,29,6]];
+    const g = gsap.timeline({ scrollTrigger: { trigger: '#gallery', start: 'top top', end: '+=200%', scrub: true, pin: true, invalidateOnRefresh: true } });
+    phs.forEach((el, i) => g.fromTo(el, { x: 0, y: () => innerHeight * .9, rotate: (i % 2 ? 1 : -1) * (4 + i), scale: .9 }, { y: 0, duration: .5, ease: 'power3.out' }, i * .05));
+    phs.forEach((el, i) => g.to(el, { x: () => -pos[i][0] * innerWidth / 100, y: () => pos[i][1] * innerHeight / 100, rotate: pos[i][2], scale: 1, duration: 1, ease: 'power3.inOut' }, .9 + i * .03));
+    g.to('#gtitle', { opacity: 1, duration: .5 }, 1.5)
+     .fromTo('#gtitle h2', { scale: .8 }, { scale: 1, duration: .8, ease: 'power2.out' }, 1.5)
+     .to('#gdim', { opacity: .45, duration: .5 }, 1.6)
+     .to({}, { duration: .4 });
+
+    const track = document.getElementById('track');
+    const dist = () => Math.max(0, track.scrollWidth - innerWidth);
+    gsap.to(track, { x: () => dist(), ease: 'none',
+      scrollTrigger: { trigger: '#skills', start: 'top top', end: () => '+=' + dist() * 1.1, scrub: true, pin: true, invalidateOnRefresh: true,
+        onUpdate: s => gsap.set('#progress i', { scaleX: s.progress }) } });
+    gsap.utils.toArray('.card').forEach((c, i) => gsap.from(c, { y: 80, rotate: i % 2 ? 3 : -3, opacity: 0, duration: .9, ease: 'power3.out',
+      scrollTrigger: { trigger: '#skills', start: 'top 70%' }, delay: Math.min(i, 3) * .08 }));
+
+    const steps = gsap.utils.toArray('.step');
+    steps.forEach((s, i) => {
+      gsap.from(s.querySelector('.n'), { yPercent: 40, opacity: 0, scrollTrigger: { trigger: s, start: 'top 85%', end: 'top 30%', scrub: true } });
+      if (i < steps.length - 1) {
+        const sh = s.querySelector('.shade') || s.appendChild(Object.assign(document.createElement('i'), { className: 'shade' }));
+        gsap.timeline({ scrollTrigger: { trigger: steps[i + 1], start: 'top bottom', end: 'top 20%', scrub: true } })
+          .to(s, { scale: .9, ease: 'none' }, 0).to(sh, { opacity: .35, ease: 'none' }, 0);
+      }
+    });
+    gsap.from('#process h2', { y: 80, opacity: 0, scrollTrigger: { trigger: '#process', start: 'top 80%', end: 'top 30%', scrub: true } });
   });
 
-  /* -------- GALLERY: pile of photos spreads out -------- */
-  const phs = gsap.utils.toArray('#gallery .ph');
-  const posD = [[-38,-27,-8],[-19,-31,5],[19,-30,-4],[38,-26,7],[-42,6,6],[42,5,-6],[-30,30,-5],[-9,33,4],[11,32,-3],[31,29,6]];
-  const posM = [[-33,-33,-6],[0,-35,4],[33,-32,-5],[-35,-11,5],[35,-12,-6],[-35,13,-4],[35,11,6],[-32,34,5],[0,36,-3],[32,33,4]];
-  const P = i => (innerWidth > 700 ? posD : posM)[i];
-  const g = gsap.timeline({ scrollTrigger: { trigger: '#gallery', start: 'top top', end: '+=200%', scrub: true, pin: true, invalidateOnRefresh: true } });
-  phs.forEach((el, i) => {
-    g.fromTo(el, { x: 0, y: () => innerHeight * .9, rotate: (i % 2 ? 1 : -1) * (4 + i), scale: .9 },
-      { y: 0, duration: .5, ease: 'power3.out' }, i * .05);
-  });
-  phs.forEach((el, i) => {
-    g.to(el, { x: () => P(i)[0] * innerWidth / 100 * -1, y: () => P(i)[1] * innerHeight / 100, rotate: () => P(i)[2], scale: 1, duration: 1, ease: 'power3.inOut' }, .9 + i * .03);
-  });
-  g.to('#gtitle', { opacity: 1, duration: .5 }, 1.5)
-   .fromTo('#gtitle h2', { scale: .8 }, { scale: 1, duration: .8, ease: 'power2.out' }, 1.5)
-   .to('#gdim', { opacity: .45, duration: .5 }, 1.6)
-   .to({}, { duration: .4 });
+  /* ================= MOBILE: free scroll, zigzag right / left ================= */
+  mm.add('(max-width: 700px)', () => {
+    /* hero plays by itself: no pin, no waiting */
+    gsap.timeline({ defaults: { ease: 'power3.out' } })
+      .to('#tag', { opacity: 0, duration: .3 }, 0)
+      .to('#sigWrap', { scale: .42, top: '11%', duration: 1, ease: 'power2.inOut' }, 0)
+      .to(fillT, { opacity: 1, duration: .6 }, .3)
+      .to('#heroGlow', { opacity: 1, duration: 1 }, .2)
+      .fromTo('#hero-photo', { opacity: 0, yPercent: 30 }, { opacity: 1, yPercent: 0, duration: 1.1 }, .2)
+      .fromTo(['#bw1', '#bw2'], { opacity: 0 }, { opacity: 1, duration: .8 }, .4)
+      .fromTo('#heroLine', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .7 }, .8);
+    gsap.fromTo('#bw1', { xPercent: 10 }, { xPercent: -40, ease: 'none', scrollTrigger: { trigger: '#intro', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.fromTo('#bw2', { xPercent: -10 }, { xPercent: 40, ease: 'none', scrollTrigger: { trigger: '#intro', start: 'top top', end: 'bottom top', scrub: true } });
 
-  /* -------- SKILLS: horizontal pinned (RTL moves right) -------- */
-  const track = document.getElementById('track');
-  const dist = () => Math.max(0, track.scrollWidth - innerWidth);
-  gsap.to(track, {
-    x: () => dist(), ease: 'none',
-    scrollTrigger: { trigger: '#skills', start: 'top top', end: () => '+=' + dist() * 1.1, scrub: true, pin: true, invalidateOnRefresh: true,
-      onUpdate: s => gsap.set('#progress i', { scaleX: s.progress }) }
-  });
-  gsap.utils.toArray('.card').forEach((c, i) => {
-    gsap.from(c, { y: 80, rotate: i % 2 ? 3 : -3, opacity: 0, duration: .9, ease: 'power3.out',
-      scrollTrigger: { trigger: '#skills', start: 'top 70%' }, delay: Math.min(i, 3) * .08 });
-  });
+    /* manifesto: words light up as they pass, no pin */
+    gsap.to('#mtext .w', { opacity: 1, stagger: .1, ease: 'none',
+      scrollTrigger: { trigger: '#mtext', start: 'top 80%', end: 'bottom 45%', scrub: true } });
 
-  /* -------- PROCESS: cards shrink as next one stacks -------- */
-  const steps = gsap.utils.toArray('.step');
-  steps.forEach((s, i) => {
-    gsap.from(s.querySelector('.n'), { yPercent: 40, opacity: 0, scrollTrigger: { trigger: s, start: 'top 85%', end: 'top 30%', scrub: true } });
-    if (i < steps.length - 1) {
-      const sh = document.createElement('i'); sh.className = 'shade'; s.appendChild(sh);
-      const tl = gsap.timeline({ scrollTrigger: { trigger: steps[i + 1], start: 'top bottom', end: 'top 20%', scrub: true } });
-      tl.to(s, { scale: .9, ease: 'none' }, 0).to(sh, { opacity: .35, ease: 'none' }, 0);
-    }
+    /* zigzag: every item flies in from its own side */
+    const zig = (els, dist) => els.forEach((el, i) => {
+      const fromRight = i % 2 === 0;           /* RTL: first item sits on the right */
+      gsap.fromTo(el, { x: fromRight ? dist : -dist, rotate: fromRight ? 6 : -6, opacity: 0 },
+        { x: 0, rotate: 0, opacity: 1, duration: .8, ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 92%', toggleActions: 'play none none reverse' } });
+    });
+    gsap.fromTo('#gtitle', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .7, scrollTrigger: { trigger: '#gtitle', start: 'top 85%' } });
+    zig(gsap.utils.toArray('#gallery .ph'), 140);
+    zig(gsap.utils.toArray('#track .card'), 180);
+    zig(gsap.utils.toArray('.step'), 180);
+    gsap.from('#skills .head', { opacity: 0, y: 30, duration: .7, scrollTrigger: { trigger: '#skills', start: 'top 80%' } });
+    gsap.from('#process h2', { opacity: 0, y: 30, duration: .7, scrollTrigger: { trigger: '#process', start: 'top 80%' } });
+
+    /* glowing zigzag line drawn while you scroll */
+    const lines = [drawZig('#track', '#track .card'), drawZig('#process', '.step')];
+    return () => lines.forEach(l => l && l.remove());
   });
-  gsap.from('#process h2', { y: 80, opacity: 0, scrollTrigger: { trigger: '#process', start: 'top 80%', end: 'top 30%', scrub: true } });
 
   /* -------- MARQUEE: moves with scroll -------- */
   gsap.fromTo('.row.a', { xPercent: -30 }, { xPercent: 5, ease: 'none', scrollTrigger: { trigger: '#marquee', start: 'top bottom', end: 'bottom top', scrub: true } });
@@ -500,6 +549,37 @@ function buildScroll() {
     .from('.hire', { opacity: 0, y: 30, duration: .6 }, '-=.2');
 
   ScrollTrigger.refresh();
+}
+
+/* builds an SVG path that zigzags through the centers of the items, then draws it with scroll */
+function drawZig(boxSel, itemSel) {
+  const box = document.querySelector(boxSel);
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'zz-line');
+  const glow = document.createElementNS(NS, 'path'); glow.setAttribute('class', 'g');
+  const path = document.createElementNS(NS, 'path');
+  svg.append(glow, path); box.prepend(svg);
+  let len = 1;
+  const build = () => {
+    const b = box.getBoundingClientRect();
+    svg.setAttribute('viewBox', `0 0 ${b.width} ${b.height}`);
+    const pts = [...box.querySelectorAll(itemSel)].map((el, i) => {
+      const r = el.getBoundingClientRect();
+      return [ (i % 2 ? r.left + r.width * .3 : r.right - r.width * .3) - b.left, r.top - b.top + r.height / 2 ];
+    });
+    let d = `M${pts[0][0]},${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], my = (y0 + y1) / 2;
+      d += ` C${x0},${my} ${x1},${my} ${x1},${y1}`;
+    }
+    path.setAttribute('d', d); glow.setAttribute('d', d);
+    len = path.getTotalLength();
+    gsap.set([path, glow], { strokeDasharray: len });
+  };
+  build();
+  const st = gsap.fromTo([path, glow], { strokeDashoffset: () => len }, { strokeDashoffset: 0, ease: 'none',
+    scrollTrigger: { trigger: box, start: 'top 70%', end: 'bottom 70%', scrub: true, invalidateOnRefresh: true, onRefreshInit: build } });
+  return { remove: () => { st.scrollTrigger && st.scrollTrigger.kill(); st.kill(); svg.remove(); } };
 }
 const nav = document.getElementById('nav'), fab = document.getElementById('fab');
 </script>
