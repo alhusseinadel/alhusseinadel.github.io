@@ -200,11 +200,15 @@ footer .r{font:700 28px 'Aref Ruqaa';color:var(--paper);opacity:.85}
   #manifesto{min-height:auto;padding:16vh 22px}
   #manifesto .kicker{position:static;margin-bottom:22px;display:block}
   #manifesto{flex-direction:column;align-items:flex-start}
-  #gallery{height:auto;overflow:visible;padding:12vh 18px 20vh;display:grid;grid-template-columns:1fr 1fr;gap:18px 14px}
-  #gallery .ph{position:relative;left:auto;top:auto;margin:0;width:100%}
-  #gallery .ph:nth-child(even){top:72px}
-  #gdim{display:none}
-  #gtitle{position:static;grid-column:1/-1;order:-1;opacity:1;margin-bottom:4vh}
+  #gallery{height:auto;padding:12vh 0 12vh}
+  #gallery .ph,#gdim{display:none}
+  #gtitle{position:static;opacity:1;margin-bottom:5vh;padding:0 20px}
+  .gm{display:flex;flex-direction:column;gap:14px;transform:rotate(-6deg) scale(1.12);padding:20px 0}
+  .gm-row{direction:ltr;overflow:hidden}
+  .gm-track{display:flex;gap:14px;width:max-content;will-change:transform}
+  .gm figure{width:40vw;aspect-ratio:3/4;border-radius:16px;overflow:hidden;flex:none;margin-right:14px;box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 0 1px rgba(242,240,234,.1)}
+  .gm-track{gap:0}
+  .gm figure img{width:100%;height:100%;object-fit:cover}
   #gtitle h2{font-size:40px}
   #skills{height:auto;overflow:visible;padding:12vh 0 8vh}
   #skills .head{position:static;padding:0 20px;margin-bottom:7vh}
@@ -523,7 +527,25 @@ function buildScroll() {
           scrollTrigger: { trigger: el, start: 'top 92%', toggleActions: 'play none none reverse' } });
     });
     gsap.fromTo('#gtitle', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .7, scrollTrigger: { trigger: '#gtitle', start: 'top 85%' } });
-    zig(gsap.utils.toArray('#gallery .ph'), 140);
+    /* photos: two endless rows running after each other, faster when you scroll */
+    const srcs = gsap.utils.toArray('#gallery .ph img').map(i => i.getAttribute('src'));
+    const gm = document.createElement('div'); gm.className = 'gm';
+    const rows = [srcs.slice(0, 5), srcs.slice(5, 10)].map((list, r) => {
+      const row = document.createElement('div'); row.className = 'gm-row';
+      const tr = document.createElement('div'); tr.className = 'gm-track';
+      [...list, ...list].forEach(src => { const f = document.createElement('figure'); f.innerHTML = `<img src="${src}" alt="" decoding="async">`; tr.appendChild(f); });
+      row.appendChild(tr); gm.appendChild(row);
+      return gsap.fromTo(tr, { xPercent: r ? -50 : 0 }, { xPercent: r ? 0 : -50, duration: 22, ease: 'none', repeat: -1 });
+    });
+    document.getElementById('gallery').appendChild(gm);
+    gsap.from('.gm-row', { opacity: 0, x: i => i ? -120 : 120, duration: 1, stagger: .15, ease: 'power3.out', scrollTrigger: { trigger: gm, start: 'top 90%' } });
+    let boost = { v: 1 };
+    const vst = ScrollTrigger.create({ trigger: '#gallery', start: 'top bottom', end: 'bottom top',
+      onUpdate: self => {
+        const v = gsap.utils.clamp(1, 6, 1 + Math.abs(self.getVelocity()) / 400);
+        gsap.to(boost, { v, duration: .2, overwrite: true, onUpdate: () => rows.forEach(t => t.timeScale(boost.v)),
+          onComplete: () => gsap.to(boost, { v: 1, duration: 1.2, ease: 'power2.out', onUpdate: () => rows.forEach(t => t.timeScale(boost.v)) }) });
+      } });
     zig(gsap.utils.toArray('#track .card'), 180);
     zig(gsap.utils.toArray('.step'), 180);
     gsap.from('#skills .head', { opacity: 0, y: 30, duration: .7, scrollTrigger: { trigger: '#skills', start: 'top 80%' } });
@@ -531,7 +553,7 @@ function buildScroll() {
 
     /* glowing zigzag line drawn while you scroll */
     const lines = [drawZig('#track', '#track .card'), drawZig('#process', '.step')];
-    return () => lines.forEach(l => l && l.remove());
+    return () => { lines.forEach(l => l && l.remove()); rows.forEach(t => t.kill()); vst.kill(); gm.remove(); };
   });
 
   /* -------- MARQUEE: moves with scroll -------- */
