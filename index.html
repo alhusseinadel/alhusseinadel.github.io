@@ -27,12 +27,9 @@ a{color:inherit;text-decoration:none}
 img{display:block}
 
 /* grain + glow */
-body::before{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none;opacity:.06;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation:grain 1s steps(4) infinite}
-@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+
 #glow{position:fixed;width:70vmax;height:70vmax;left:50%;top:50%;translate:-50% -50%;border-radius:50%;
-  background:radial-gradient(circle,rgba(46,107,255,.22),rgba(46,107,255,0) 60%);pointer-events:none;z-index:0;filter:blur(20px)}
+  background:radial-gradient(circle,rgba(46,107,255,.22),rgba(46,107,255,0) 60%);pointer-events:none;z-index:0;will-change:transform}
 
 /* nav */
 nav{position:fixed;top:0;inset-inline:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,48px);
@@ -50,11 +47,13 @@ nav .cta svg{width:18px;height:18px;fill:#25D366}
 #sigWrap{position:absolute;left:50%;top:44%;translate:-50% -50%;width:min(1100px,96vw);z-index:3}
 #sig{width:100%;overflow:visible}
 #sig text{font:700 380px 'Aref Ruqaa';text-anchor:middle;fill:transparent;stroke:var(--paper);stroke-width:2.6;
-  filter:drop-shadow(0 0 6px var(--blue)) drop-shadow(0 0 22px rgba(46,107,255,.85))}
+  filter:drop-shadow(0 0 10px rgba(46,107,255,.9))}
+#sigWrap{will-change:transform}
 #sig .fillT{fill:var(--paper);stroke:none;opacity:0}
 #tag{position:absolute;left:50%;top:calc(44% + min(17vw,190px));translate:-50% 0;z-index:3;font-size:clamp(11px,1.3vw,15px);color:var(--blue2);white-space:nowrap;opacity:0}
+#heroGlow{position:absolute;left:50%;bottom:-10vh;width:min(70vh,90vw);height:90vh;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(46,107,255,.38),transparent);z-index:2;opacity:0;pointer-events:none}
 #hero-photo{position:absolute;left:50%;bottom:0;translate:-50% 0;height:84vh;z-index:2;opacity:0;
-  filter:drop-shadow(0 0 40px rgba(46,107,255,.35));
+  will-change:transform,opacity;
   -webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent);mask-image:linear-gradient(to bottom,#000 78%,transparent)}
 .bigword{position:absolute;white-space:nowrap;font:800 clamp(90px,17vw,260px)/1 'Manrope';direction:ltr;
   color:transparent;-webkit-text-stroke:1.2px rgba(143,184,255,.28);z-index:1;pointer-events:none;opacity:0}
@@ -81,12 +80,13 @@ nav .cta svg{width:18px;height:18px;fill:#25D366}
   border-radius:16px;overflow:hidden;background:#111;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 1px rgba(242,240,234,.08);will-change:transform}
 #gallery .ph img{width:100%;height:100%;object-fit:cover}
 #gallery .ph.hero{z-index:5}
+#gdim{position:absolute;inset:0;background:var(--ink);opacity:0;z-index:5;pointer-events:none}
 #gtitle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:6;pointer-events:none;opacity:0}
 #gtitle .en{font-size:12px;color:var(--blue2);margin-bottom:18px}
 #gtitle h2{font-weight:900;font-size:clamp(34px,5.6vw,86px);line-height:1.2;text-shadow:0 8px 40px rgba(0,0,0,.95),0 0 80px rgba(0,0,0,.9)}
 #gtitle h2 em{font-style:normal;color:var(--blue2)}
 #contact .bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
-#contact .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;opacity:.42;filter:saturate(.7) contrast(1.05)}
+#contact .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;opacity:.38;will-change:transform}
 #contact .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(7,9,12,.55),var(--ink) 72%),linear-gradient(to bottom,var(--ink),transparent 25%,transparent 70%,var(--ink))}
 
 /* ---------- SKILLS (horizontal) ---------- */
@@ -98,7 +98,7 @@ nav .cta svg{width:18px;height:18px;fill:#25D366}
 #track{position:absolute;top:50%;translate:0 -38%;display:flex;gap:clamp(16px,2.4vw,34px);padding-inline:clamp(20px,6vw,90px);will-change:transform}
 .card{flex:0 0 auto;width:clamp(270px,30vw,420px);height:clamp(340px,50vh,480px);border-radius:28px;padding:clamp(22px,2.4vw,34px);
   background:linear-gradient(160deg,rgba(242,240,234,.07),rgba(242,240,234,.015));border:1px solid var(--line);
-  display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;backdrop-filter:blur(8px)}
+  display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
 .card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(140deg,var(--blue),transparent 40%);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.7}
 .card .num{font:800 clamp(64px,7vw,104px)/.8 'Manrope';color:transparent;-webkit-text-stroke:1.2px rgba(143,184,255,.55);direction:ltr;text-align:left}
@@ -119,8 +119,9 @@ nav .cta svg{width:18px;height:18px;fill:#25D366}
 #process{position:relative;z-index:1;padding:14vh clamp(20px,6vw,90px) 8vh}
 #process h2{font-weight:900;font-size:clamp(40px,6vw,92px);line-height:1.1;margin-bottom:8vh}
 #process h2 em{font-style:normal;color:var(--blue2)}
-.step{position:sticky;top:14vh;min-height:62vh;border-radius:34px;padding:clamp(28px,4vw,64px);margin-bottom:6vh;display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,70px);align-items:center;
-  transform-origin:center top;box-shadow:0 -20px 60px rgba(0,0,0,.5)}
+.step{position:sticky;isolation:isolate;top:14vh;min-height:62vh;border-radius:34px;padding:clamp(28px,4vw,64px);margin-bottom:6vh;display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,70px);align-items:center;
+  transform-origin:center top;box-shadow:0 -20px 60px rgba(0,0,0,.5);will-change:transform}
+.step .shade{position:absolute;inset:0;border-radius:inherit;background:#000;opacity:0;pointer-events:none}
 .step:nth-child(2){background:var(--paper);color:var(--ink)}
 .step:nth-child(3){background:#0E1420;border:1px solid var(--line);top:17vh}
 .step:nth-child(4){background:var(--blue);color:#fff;top:20vh}
@@ -159,12 +160,15 @@ nav .cta svg{width:18px;height:18px;fill:#25D366}
 .soc.ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
 .soc.fb{background:#0866FF}
 .soc.tt{background:#000;border:1px solid rgba(255,255,255,.18)}
-.soc.tt svg{filter:drop-shadow(2px 2px 0 #FE2C55) drop-shadow(-2px -2px 0 #25F4EE)}
+.soc.tt svg{overflow:visible}
+.soc.tt .c{fill:#25F4EE;transform:translate(-.55px,-.55px)}
+.soc.tt .r{fill:#FE2C55;transform:translate(.55px,.55px)}
+.soc.tt .w{fill:#fff}
 .soc.wa{background:#25D366}
 .soc.li{background:#0A66C2}
 .soc.sc{background:#FFFC00}
 .soc.sc svg{stroke:#000;stroke-width:1.1;paint-order:stroke;overflow:visible}
-.hire{margin-top:64px;display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:16px;border:1px solid var(--line);background:rgba(7,9,12,.5);backdrop-filter:blur(8px);font-size:clamp(14px,1.3vw,17px);color:rgba(242,240,234,.8);transition:border-color .3s,background .3s}
+.hire{margin-top:64px;display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:16px;border:1px solid var(--line);background:rgba(7,9,12,.7);font-size:clamp(14px,1.3vw,17px);color:rgba(242,240,234,.8);transition:border-color .3s,background .3s}
 .hire b{color:var(--paper);font-weight:700;border-bottom:1px solid #0A66C2}
 .hire svg{width:22px;height:22px;fill:#0A66C2;flex:none;background:#fff;border-radius:4px}
 .hire:hover{border-color:#0A66C2;background:rgba(10,102,194,.15)}
@@ -178,7 +182,7 @@ footer .r{font:700 28px 'Aref Ruqaa';color:var(--paper);opacity:.85}
 #fab svg{width:30px;height:30px;fill:#fff}
 
 /* cursor */
-#cur{position:fixed;top:0;left:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;pointer-events:none;z-index:0;
+#cur{position:fixed;top:0;left:0;width:260px;height:260px;margin:-130px 0 0 -130px;will-change:transform;border-radius:50%;pointer-events:none;z-index:0;
   background:radial-gradient(circle,rgba(46,107,255,.16),transparent 60%)}
 @media (hover:none){#cur{display:none}}
 
@@ -211,6 +215,7 @@ footer .r{font:700 28px 'Aref Ruqaa';color:var(--paper);opacity:.85}
   <div id="beam"></div><div id="flash"></div>
   <div class="bigword" id="bw1">DIGITAL MARKETER</div>
   <div class="bigword" id="bw2">STRATEGY · REELS · AI</div>
+  <div id="heroGlow"></div>
   <img id="hero-photo" src="hussein.webp" alt="الحسين عادل">
   <div id="sigWrap">
     <svg id="sig" viewBox="0 0 1400 760" aria-label="الحسين">
@@ -244,6 +249,7 @@ footer .r{font:700 28px 'Aref Ruqaa';color:var(--paper);opacity:.85}
   <div class="ph"><img src="img/p5417.webp" alt="" loading="lazy"></div>
   <div class="ph"><img src="img/p8631.webp" alt="" loading="lazy"></div>
   <div class="ph hero"><img src="img/p8919.webp" alt="الحسين عادل" loading="lazy"></div>
+  <div id="gdim"></div>
   <div id="gtitle"><span class="en">— Behind the work</span><h2>الوش اللي<br><em>ورا الشغل.</em></h2></div>
 </section>
 
@@ -330,7 +336,7 @@ footer .r{font:700 28px 'Aref Ruqaa';color:var(--paper);opacity:.85}
   <div class="socials">
     <a class="soc ig" href="https://www.instagram.com/alhussein.adel1" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><use href="#i-ig"/></svg><span class="tip en">Instagram</span></a>
     <a class="soc fb" href="https://www.facebook.com/share/1ED12c7sMF/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><use href="#i-fb"/></svg><span class="tip en">Facebook</span></a>
-    <a class="soc tt" href="https://www.tiktok.com/@alhusseinadel" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><use href="#i-tt"/></svg><span class="tip en">TikTok</span></a>
+    <a class="soc tt" href="https://www.tiktok.com/@alhusseinadel" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><use class="c" href="#i-tt"/><use class="r" href="#i-tt"/><use class="w" href="#i-tt"/></svg><span class="tip en">TikTok</span></a>
     <a class="soc sc" href="https://www.snapchat.com/add/a_7hs7" target="_blank" rel="noopener" aria-label="Snapchat"><svg viewBox="0 0 24 24"><use href="#i-sc"/></svg><span class="tip en">Snapchat</span></a>
     <a class="soc li" href="https://www.linkedin.com/in/alhussein-adel-6607b9353" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><use href="#i-li"/></svg><span class="tip en">LinkedIn</span></a>
     <a class="soc wa wa-link" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg><span class="tip en">WhatsApp</span></a>
@@ -366,11 +372,13 @@ const WA = 'https://wa.me/201020869244?text=' + encodeURIComponent('أهلًا �
 document.querySelectorAll('.wa-link').forEach(a => a.href = WA);
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
+gsap.config({ force3D: true });
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* smooth scroll */
 if (!reduce && window.Lenis) {
-  const lenis = new Lenis({ lerp: .09 });
+  const lenis = new Lenis({ lerp: .14, wheelMultiplier: 1.1, smoothWheel: true });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -379,7 +387,8 @@ if (!reduce && window.Lenis) {
 
 /* cursor glow */
 const cur = document.getElementById('cur');
-addEventListener('pointermove', e => gsap.to(cur, { x: e.clientX, y: e.clientY, duration: .6, ease: 'power3' }));
+const cx = gsap.quickTo(cur, 'x', { duration: .5, ease: 'power3' }), cy = gsap.quickTo(cur, 'y', { duration: .5, ease: 'power3' });
+addEventListener('pointermove', e => { cx(e.clientX); cy(e.clientY); }, { passive: true });
 
 /* manifesto words */
 const mt = document.getElementById('mtext');
@@ -409,18 +418,18 @@ document.fonts.ready.then(() => {
 function buildScroll() {
   /* -------- INTRO: scroll scene, pinned like a video -------- */
   const hero = gsap.timeline({
-    scrollTrigger: { trigger: '#intro', start: 'top top', end: '+=220%', scrub: 1, pin: true, anticipatePin: 1 }
+    scrollTrigger: { trigger: '#intro', start: 'top top', end: '+=220%', scrub: true, pin: true, anticipatePin: 1 }
   });
   hero
     .to('#scrollHint', { opacity: 0, duration: .1 }, 0)
     .to('#tag', { opacity: 0, duration: .2 }, 0)
     .to('#sigWrap', { scale: () => innerWidth > 700 ? .3 : .42, top: () => innerWidth > 700 ? '8%' : '11%', duration: 1, ease: 'power2.inOut' }, 0)
     .to(fillT, { opacity: 1, duration: .6 }, .3)
+    .to('#heroGlow', { opacity: 1, duration: 1 }, .25)
     .fromTo('#hero-photo', { opacity: 0, yPercent: 35, scale: 1.08 }, { opacity: 1, yPercent: 0, scale: 1, duration: 1.1, ease: 'power2.out' }, .25)
     .fromTo('#bw1', { opacity: 0, xPercent: 20 }, { opacity: 1, xPercent: -25, duration: 2, ease: 'none' }, .2)
     .fromTo('#bw2', { opacity: 0, xPercent: -20 }, { opacity: 1, xPercent: 25, duration: 2, ease: 'none' }, .2)
     .fromTo('#heroLine', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .6 }, 1.1)
-    .to('#glow', { scale: 1.4, duration: 2 }, 0)
     .to({}, { duration: .3 });
 
   /* nav + floating whatsapp after intro */
@@ -430,7 +439,7 @@ function buildScroll() {
   /* -------- MANIFESTO: words light up -------- */
   gsap.to('#mtext .w', {
     opacity: 1, stagger: .1, ease: 'none',
-    scrollTrigger: { trigger: '#manifesto', start: 'top top', end: '+=150%', scrub: 1, pin: true }
+    scrollTrigger: { trigger: '#manifesto', start: 'top top', end: '+=150%', scrub: true, pin: true }
   });
 
   /* -------- GALLERY: pile of photos spreads out -------- */
@@ -438,7 +447,7 @@ function buildScroll() {
   const posD = [[-38,-27,-8],[-19,-31,5],[19,-30,-4],[38,-26,7],[-42,6,6],[42,5,-6],[-30,30,-5],[-9,33,4],[11,32,-3],[31,29,6]];
   const posM = [[-33,-33,-6],[0,-35,4],[33,-32,-5],[-35,-11,5],[35,-12,-6],[-35,13,-4],[35,11,6],[-32,34,5],[0,36,-3],[32,33,4]];
   const P = i => (innerWidth > 700 ? posD : posM)[i];
-  const g = gsap.timeline({ scrollTrigger: { trigger: '#gallery', start: 'top top', end: '+=200%', scrub: 1, pin: true, invalidateOnRefresh: true } });
+  const g = gsap.timeline({ scrollTrigger: { trigger: '#gallery', start: 'top top', end: '+=200%', scrub: true, pin: true, invalidateOnRefresh: true } });
   phs.forEach((el, i) => {
     g.fromTo(el, { x: 0, y: () => innerHeight * .9, rotate: (i % 2 ? 1 : -1) * (4 + i), scale: .9 },
       { y: 0, duration: .5, ease: 'power3.out' }, i * .05);
@@ -448,7 +457,7 @@ function buildScroll() {
   });
   g.to('#gtitle', { opacity: 1, duration: .5 }, 1.5)
    .fromTo('#gtitle h2', { scale: .8 }, { scale: 1, duration: .8, ease: 'power2.out' }, 1.5)
-   .to(phs, { filter: 'brightness(.6)', duration: .5 }, 1.6)
+   .to('#gdim', { opacity: .45, duration: .5 }, 1.6)
    .to({}, { duration: .4 });
 
   /* -------- SKILLS: horizontal pinned (RTL moves right) -------- */
@@ -456,7 +465,7 @@ function buildScroll() {
   const dist = () => Math.max(0, track.scrollWidth - innerWidth);
   gsap.to(track, {
     x: () => dist(), ease: 'none',
-    scrollTrigger: { trigger: '#skills', start: 'top top', end: () => '+=' + dist() * 1.1, scrub: 1, pin: true, invalidateOnRefresh: true,
+    scrollTrigger: { trigger: '#skills', start: 'top top', end: () => '+=' + dist() * 1.1, scrub: true, pin: true, invalidateOnRefresh: true,
       onUpdate: s => gsap.set('#progress i', { scaleX: s.progress }) }
   });
   gsap.utils.toArray('.card').forEach((c, i) => {
@@ -467,15 +476,18 @@ function buildScroll() {
   /* -------- PROCESS: cards shrink as next one stacks -------- */
   const steps = gsap.utils.toArray('.step');
   steps.forEach((s, i) => {
-    gsap.from(s.querySelector('.n'), { yPercent: 40, opacity: 0, scrollTrigger: { trigger: s, start: 'top 85%', end: 'top 30%', scrub: 1 } });
-    if (i < steps.length - 1) gsap.to(s, { scale: .9, filter: 'brightness(.7)', ease: 'none',
-      scrollTrigger: { trigger: steps[i + 1], start: 'top bottom', end: 'top 20%', scrub: true } });
+    gsap.from(s.querySelector('.n'), { yPercent: 40, opacity: 0, scrollTrigger: { trigger: s, start: 'top 85%', end: 'top 30%', scrub: true } });
+    if (i < steps.length - 1) {
+      const sh = document.createElement('i'); sh.className = 'shade'; s.appendChild(sh);
+      const tl = gsap.timeline({ scrollTrigger: { trigger: steps[i + 1], start: 'top bottom', end: 'top 20%', scrub: true } });
+      tl.to(s, { scale: .9, ease: 'none' }, 0).to(sh, { opacity: .35, ease: 'none' }, 0);
+    }
   });
-  gsap.from('#process h2', { y: 80, opacity: 0, scrollTrigger: { trigger: '#process', start: 'top 80%', end: 'top 30%', scrub: 1 } });
+  gsap.from('#process h2', { y: 80, opacity: 0, scrollTrigger: { trigger: '#process', start: 'top 80%', end: 'top 30%', scrub: true } });
 
   /* -------- MARQUEE: moves with scroll -------- */
-  gsap.fromTo('.row.a', { xPercent: -30 }, { xPercent: 5, ease: 'none', scrollTrigger: { trigger: '#marquee', start: 'top bottom', end: 'bottom top', scrub: 1 } });
-  gsap.fromTo('.row.b', { xPercent: 5 }, { xPercent: -30, ease: 'none', scrollTrigger: { trigger: '#marquee', start: 'top bottom', end: 'bottom top', scrub: 1 } });
+  gsap.fromTo('.row.a', { xPercent: -30 }, { xPercent: 5, ease: 'none', scrollTrigger: { trigger: '#marquee', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.fromTo('.row.b', { xPercent: 5 }, { xPercent: -30, ease: 'none', scrollTrigger: { trigger: '#marquee', start: 'top bottom', end: 'bottom top', scrub: true } });
 
   /* -------- CONTACT -------- */
   gsap.fromTo('#contact .bg img', { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '#contact', start: 'top bottom', end: 'bottom bottom', scrub: true } });
